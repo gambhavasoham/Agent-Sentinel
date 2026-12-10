@@ -1,0 +1,41 @@
+# Python
+venv/
+venv314/
+__pycache__/
+*.pyc
+*.db
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Secrets
+.env
+
+# Editor
+.vscode/
+# Python environments
+venv/
+venv314/
+__pycache__/
+*.pyc
+
+# Database and secrets
+*.db
+.env
+
+# Frontend dependencies
+node_modules/
+dist/
+.vite/
+
+# Editor
+.vscode/
+
+# Backup data
+*_backup.csv
+missed_anomalies.csv
+
+# Model backup
+backend/models/*_backup.json
