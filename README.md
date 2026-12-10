@@ -36,6 +36,25 @@ It uses a statistical anomaly-detection approach to identify unusual activity pa
 
 ## System Architecture
 
+The following diagram illustrates the AgentSentinel workflow:
+
+```mermaid
+flowchart TD
+    A["AI Agent Activity Logs"] --> B["FastAPI Backend"]
+    B --> C["Activity Validation"]
+    C --> D["Median + MAD Anomaly Detector"]
+    D --> E{"Anomaly Detected?"}
+    E -->|No| F["Normal Activity"]
+    E -->|Yes| G["Alert Generation"]
+    F --> H["SQLite Database"]
+    G --> H
+    H --> I["React Dashboard"]
+    I --> J["Activity Monitoring"]
+    I --> K["Charts and Analytics"]
+    I --> L["Alert Details"]
+
+## System Architecture
+
 ```text
        AI Agent Activity Logs
                  |
