@@ -1,0 +1,22 @@
+{
+    "requests_per_minute": {
+        "median": 18.0,
+        "mad": 4.0
+    },
+    "error_rate": {
+        "median": 0.05,
+        "mad": 0.020000000000000004
+    },
+    "response_time_ms": {
+        "median": 249.0,
+        "mad": 39.0
+    },
+    "token_usage": {
+        "median": 604.0,
+        "mad": 112.5
+    },
+    "external_calls": {
+        "median": 3.0,
+        "mad": 1.0
+    }
+}
