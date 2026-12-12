@@ -1,17 +1,21 @@
-
 import sqlite3
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "agentsentinel.db"
 
+DB_PATH = Path(
+    os.environ.get(
+        "AGENTSENTINEL_DB",
+        str(BASE_DIR / "agentsentinel.db")
+    )
+)
 
 def connect():
     return sqlite3.connect(DB_PATH)
 
 
 def create_tables():
-
     con = connect()
     cur = con.cursor()
 
@@ -39,18 +43,36 @@ def create_tables():
     )
     """)
 
-    # Add timestamp columns to existing databases
-    cur.execute("PRAGMA table_info(activities)")
-    activity_columns = [row[1] for row in cur.fetchall()]
+    # Additive migrations: preserve existing records and columns.
+    migrations = {
+        "activities": {
+            "mad_is_anomaly": "INTEGER DEFAULT 0",
+            "v8_score": "REAL",
+            "v8_is_anomaly": "INTEGER DEFAULT 0",
+            "risk_level": "TEXT DEFAULT 'Low'",
+            "rf_probability": "REAL",
+            "rf_is_anomaly": "INTEGER DEFAULT 0"
+        },
+        "alerts": {
+            "mad_is_anomaly": "INTEGER DEFAULT 0",
+            "v8_score": "REAL",
+            "v8_is_anomaly": "INTEGER DEFAULT 0",
+            "risk_level": "TEXT DEFAULT 'Low'",
+            "rf_probability": "REAL",
+            "rf_is_anomaly": "INTEGER DEFAULT 0"
+        }
+    }
 
-    if "created_at" not in activity_columns:
-        cur.execute("ALTER TABLE activities ADD COLUMN created_at TEXT")
+    for table, columns in migrations.items():
+        cur.execute(f"PRAGMA table_info({table})")
+        existing = {row[1] for row in cur.fetchall()}
 
-    cur.execute("PRAGMA table_info(alerts)")
-    alert_columns = [row[1] for row in cur.fetchall()]
-
-    if "created_at" not in alert_columns:
-        cur.execute("ALTER TABLE alerts ADD COLUMN created_at TEXT")
+        for column, definition in columns.items():
+            if column not in existing:
+                cur.execute(
+                    f"ALTER TABLE {table} "
+                    f"ADD COLUMN {column} {definition}"
+                )
 
     con.commit()
     con.close()

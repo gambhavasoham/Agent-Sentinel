@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent
 with open(BASE_DIR / "models" / "agent_model.json") as f:
     model = json.load(f)
 
-THRESHOLD = 3.5
+THRESHOLD = 4.0
 
 # Minimum scale for each feature
 MIN_SCALE = {
